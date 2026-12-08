@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EV Charging Berlin</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div id="app">
+    <aside id="panel" aria-label="Controls">
+      <header>
+        <h1>EV charging &middot; Berlin</h1>
+        <p id="status" role="status" aria-live="polite">Loading stations&hellip;</p>
+      </header>
+
+      <!-- Filled in by app.js when you click a station -->
+      <section id="detail" class="card" hidden></section>
+
+      <section>
+        <button id="near-me" type="button" class="primary">Find chargers near me</button>
+        <ol id="nearest" class="nearest" hidden></ol>
+      </section>
+
+      <section>
+        <h2>Filters</h2>
+        <div class="field">
+          <label for="f-connector">Connector</label>
+          <select id="f-connector">
+            <option value="">Any</option>
+            <option value="CCS">CCS</option>
+            <option value="Type2">Type 2</option>
+            <option value="CHAdeMO">CHAdeMO</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="f-power">Minimum power</label>
+          <select id="f-power">
+            <option value="">Any</option>
+            <option value="11">11 kW or more</option>
+            <option value="22">22 kW or more</option>
+            <option value="50">50 kW or more</option>
+            <option value="150">150 kW or more</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="f-operator">Operator</label>
+          <input id="f-operator" type="search" placeholder="e.g. Ionity" autocomplete="off">
+        </div>
+        <button id="f-reset" type="button" class="secondary">Reset filters</button>
+      </section>
+
+      <section>
+        <h2>Marker colour</h2>
+        <p class="muted small">Based on the fastest connector at the station.</p>
+        <ul id="legend" class="legend"></ul>
+      </section>
+
+      <footer>
+        <small>Station data &copy;
+          <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>.
+        </small>
+      </footer>
+    </aside>
+
+    <div id="map"></div>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>

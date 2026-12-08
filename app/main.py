@@ -1,7 +1,8 @@
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
-
+from pathlib import Path
+from fastapi.staticfiles import StaticFiles
 from app.db import pool
 from app.routers import stations
 
@@ -23,3 +24,8 @@ def health():
     with pool.connection() as conn:
         conn.execute("SELECT 1")
     return {"status": "ok"}
+
+# Serve the website. This MUST stay last: a mount at "/" catches every path
+# that nothing above it handled, so the API routes registered earlier win.
+STATIC_DIR = Path(__file__).resolve().parent.parent / "static"
+app.mount("/", StaticFiles(directory=STATIC_DIR, html=True), name="static")

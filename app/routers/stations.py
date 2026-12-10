@@ -38,10 +38,9 @@ FILTERS = """
 
 
 def fetch_all(sql: str, params: dict) -> list[dict]:
-    with pool.connection() as conn:
-        with conn.cursor(row_factory=dict_row) as cur:
-            cur.execute(sql, params)
-            return cur.fetchall()
+    with pool.connection() as conn, conn.cursor(row_factory=dict_row) as cur:
+        cur.execute(sql, params)
+        return cur.fetchall()
 
 
 def to_feature(row: dict) -> dict:

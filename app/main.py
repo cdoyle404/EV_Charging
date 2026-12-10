@@ -1,8 +1,9 @@
 from contextlib import asynccontextmanager
+from pathlib import Path
 
 from fastapi import FastAPI
-from pathlib import Path
 from fastapi.staticfiles import StaticFiles
+
 from app.db import pool
 from app.routers import stations
 

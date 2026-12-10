@@ -1,7 +1,7 @@
 import psycopg
+from psycopg_pool import ConnectionPool
 
 from app.config import settings
-from psycopg_pool import ConnectionPool
 
 
 def get_conn() -> psycopg.Connection:

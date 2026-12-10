@@ -14,17 +14,18 @@ services:
       interval: 5s
       timeout: 3s
       retries: 10
+    
 
-  # Add this once backend/ exists:
-  # api:
-  #   build: ./backend
-  #   environment:
-  #     DATABASE_URL: postgresql://ev:ev@db:5432/ev
-  #   depends_on:
-  #     db:
-  #       condition: service_healthy
-  #   ports:
-  #     - "8000:8000"
+  
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      DATABASE_URL: postgresql://ev:ev@db:5432/ev
+    depends_on:
+      db:
+        condition: service_healthy
 
 volumes:
   pgdata:

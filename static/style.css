@@ -186,3 +186,22 @@ dd { margin: 0; overflow-wrap: anywhere; }
 }
 
 footer { color: var(--muted); }
+
+
+
+/* ---------- Dark theme ---------- */
+:root[data-theme="dark"] {
+  --bg: #12161a;
+  --panel: #1b2127;
+  --text: #e6ebee;
+  --muted: #9aa7b0;
+  --border: #2d363e;
+  --accent: #3ec58f;
+  --danger: #ef7d73;
+  color-scheme: dark;
+}
+
+:root[data-theme="dark"] .leaflet-tile-pane {
+  filter: invert(1) hue-rotate(180deg) brightness(0.9) contrast(0.9);
+}
+:root[data-theme="dark"] .leaflet-container { background: #12161a; }

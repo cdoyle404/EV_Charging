@@ -381,3 +381,15 @@ for (const c of POWER_CLASSES) {
 }
 
 loadStations();
+
+// ---------- Theme toggle ----------
+function applyTheme(theme) {
+  document.documentElement.dataset.theme = theme;
+  $("theme-toggle").textContent = theme === "dark" ? "Light mode" : "Dark mode";
+  try { localStorage.setItem("theme", theme); } catch (e) {}
+}
+
+$("theme-toggle").addEventListener("click", () => {
+  applyTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
+});
+applyTheme(document.documentElement.dataset.theme || "light");

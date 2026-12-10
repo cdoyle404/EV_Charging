@@ -10,26 +10,14 @@ pytestmark = pytest.mark.skipif(
 )
 
 
-@pytest.fixture()
-def client(monkeypatch):
-    # Point the app at the test database BEFORE importing it.
-    monkeypatch.setenv("DATABASE_URL", DATABASE_URL)
-    from fastapi.testclient import TestClient
-
-    from app.main import app
-
-    with TestClient(app) as c:
-        yield c
-
-
 @pytest.fixture(autouse=True)
 def seed():
     with psycopg.connect(DATABASE_URL, autocommit=True) as conn:
         conn.execute("TRUNCATE stations RESTART IDENTITY CASCADE")
         conn.execute(
             """
-            INSERT INTO stations (osm_type, osm_id, name, geog, raw)
-            VALUES ('node', 1, 'Test Station',
+            INSERT INTO stations (source, source_id, name, geom, raw)
+            VALUES ('osm', 'node/1', 'Test Station',
                     ST_SetSRID(ST_MakePoint(13.405, 52.52), 4326)::geography,
                     '{"tags": {"capacity": "4"}}'::jsonb)
             """
@@ -54,7 +42,7 @@ def test_nearest(client):
     assert r.json()["features"][0]["properties"]["name"] == "Test Station"
 
 
-def test_availability_uses_capacity_from_raw_json(client):
-    r = client.get("/stations/1/availability")
+def test_get_station(client):
+    r = client.get("/stations/1")
     assert r.status_code == 200
-    assert r.json()["assumptions"]["points"] == 4
+    assert r.json()["properties"]["name"] == "Test Station"

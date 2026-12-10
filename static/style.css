@@ -194,6 +194,7 @@ footer { color: var(--muted); }
   --bg: #12161a;
   --panel: #1b2127;
   --text: #e6ebee;
+  --card: #1b2127;
   --muted: #9aa7b0;
   --border: #2d363e;
   --accent: #3ec58f;

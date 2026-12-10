@@ -1,0 +1,49 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: postgis/postgis:16-3.4
+        env:
+          POSTGRES_USER: ev
+          POSTGRES_PASSWORD: ev
+          POSTGRES_DB: ev_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U ev -d ev_test"
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 10
+
+    env:
+      TEST_DATABASE_URL: postgresql://ev:ev@localhost:5432/ev_test
+      DATABASE_URL: postgresql://ev:ev@localhost:5432/ev_test
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+
+      - run: pip install -r requirements.txt
+      - run: pip install ruff pytest
+
+      - name: Lint
+        run: ruff check .
+
+      - name: Load schema
+        run: PGPASSWORD=ev psql -h localhost -U ev -d ev_test -f db/migrations/schema.sql
+
+      - name: Tests
+        run: python -m pytest -v

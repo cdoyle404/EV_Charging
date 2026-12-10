@@ -36,7 +36,7 @@ def add_station(conn, source_id, name, lon, lat, operator_id, connectors):
     return station_id
 
 
-@pytest.fixture(scope="session", autouse=True)
+@pytest.fixture(autouse=True)
 def seed_data():
     with get_conn() as conn:
         conn.execute(

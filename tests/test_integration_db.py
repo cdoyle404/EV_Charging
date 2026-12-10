@@ -11,7 +11,7 @@ pytestmark = pytest.mark.skipif(
 
 
 @pytest.fixture(autouse=True)
-def seed():
+def seed(seed_data):
     with psycopg.connect(DATABASE_URL, autocommit=True) as conn:
         conn.execute("TRUNCATE stations RESTART IDENTITY CASCADE")
         conn.execute(
